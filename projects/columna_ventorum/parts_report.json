@@ -1,0 +1,132 @@
+{
+ "parts": [
+  {
+   "part": "lantern",
+   "copies": 1,
+   "watertight": true,
+   "one_body": true,
+   "extents_mm": [
+    110.0,
+    125.3,
+    176.0
+   ],
+   "volume_cm3": 223.6,
+   "fits_bed": true,
+   "ok": true
+  },
+  {
+   "part": "crown",
+   "copies": 1,
+   "watertight": true,
+   "one_body": true,
+   "extents_mm": [
+    184.0,
+    184.0,
+    36.0
+   ],
+   "volume_cm3": 358.3,
+   "fits_bed": true,
+   "ok": true
+  },
+  {
+   "part": "roof",
+   "copies": 1,
+   "watertight": true,
+   "one_body": true,
+   "extents_mm": [
+    200.0,
+    200.0,
+    98.0
+   ],
+   "volume_cm3": 141.4,
+   "fits_bed": true,
+   "ok": true
+  },
+  {
+   "part": "bridge_left",
+   "copies": 1,
+   "watertight": true,
+   "one_body": true,
+   "extents_mm": [
+    60.5,
+    33.2,
+    6.0
+   ],
+   "volume_cm3": 5.6,
+   "fits_bed": true,
+   "ok": true
+  },
+  {
+   "part": "bridge_right",
+   "copies": 1,
+   "watertight": true,
+   "one_body": true,
+   "extents_mm": [
+    60.5,
+    33.2,
+    6.0
+   ],
+   "volume_cm3": 5.6,
+   "fits_bed": true,
+   "ok": true
+  },
+  {
+   "part": "skinframe",
+   "copies": 2,
+   "watertight": true,
+   "one_body": true,
+   "extents_mm": [
+    78.0,
+    121.9,
+    3.0
+   ],
+   "volume_cm3": 7.2,
+   "fits_bed": true,
+   "ok": true
+  },
+  {
+   "part": "saddle",
+   "copies": 1,
+   "watertight": true,
+   "one_body": true,
+   "extents_mm": [
+    142.0,
+    193.6,
+    24.0
+   ],
+   "volume_cm3": 82.9,
+   "fits_bed": true,
+   "ok": true
+  },
+  {
+   "part": "finclip",
+   "copies": 2,
+   "watertight": true,
+   "one_body": true,
+   "extents_mm": [
+    142.0,
+    112.0,
+    24.0
+   ],
+   "volume_cm3": 47.9,
+   "fits_bed": true,
+   "ok": true
+  },
+  {
+   "part": "boot",
+   "copies": 1,
+   "watertight": true,
+   "one_body": true,
+   "extents_mm": [
+    176.0,
+    176.0,
+    54.0
+   ],
+   "volume_cm3": 331.7,
+   "fits_bed": true,
+   "ok": true
+  }
+ ],
+ "solid_cm3": 1259.3,
+ "all_ok": true
+}

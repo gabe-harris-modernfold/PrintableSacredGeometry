@@ -33,3 +33,6 @@ _*_dec.stl
 /projects/volumetric_sound_forms/demo_voice.f32
 /projects/volumetric_sound_forms/__pycache__/
 /projects/volumetric_sound_forms/test_tone.wav
+
+# Per-material assembly STLs for render_blender.py -- rewritten by parts.py --render-export
+/projects/columna_ventorum/render/

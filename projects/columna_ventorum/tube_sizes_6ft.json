@@ -1,0 +1,622 @@
+[
+ {
+  "x": [
+   1.8288,
+   0.0,
+   2.0,
+   0.0,
+   9.0,
+   0.6834866259463376,
+   0.8146138534194735,
+   0.6441767936846552,
+   0.20950537343060238,
+   1.6047094161424023,
+   0.19609869023330784,
+   -5.06598154286388
+  ],
+  "tube": {
+   "length_m": 1.8288,
+   "od_mm": 76.2,
+   "wall_mm": 3.175
+  },
+  "string_length_m": 1.5288,
+  "pipe_f0_hz": 45.98052792320493,
+  "slide_cents": -5.06598154286388,
+  "detune_hz": [
+   0.6834866259463376,
+   0.8146138534194735,
+   0.6441767936846552
+  ],
+  "strings": [
+   {
+    "course": "A",
+    "string": "PET monofilament 3.0 mm",
+    "f1_hz": 45.64,
+    "tension_n": 190.0,
+    "radius_mm": 53.1,
+    "gap_mm": 15.0,
+    "angle_deg": -50.0,
+    "spring_n_per_mm": 1.62
+   },
+   {
+    "course": "A",
+    "string": "PET monofilament 3.0 mm",
+    "f1_hz": 46.32,
+    "tension_n": 195.7,
+    "radius_mm": 53.1,
+    "gap_mm": 15.0,
+    "angle_deg": 50.0,
+    "spring_n_per_mm": 1.62
+   },
+   {
+    "course": "B",
+    "string": "PET monofilament 2.2 mm",
+    "f1_hz": 45.57,
+    "tension_n": 101.9,
+    "radius_mm": 65.1,
+    "gap_mm": 27.0,
+    "angle_deg": -70.0,
+    "spring_n_per_mm": 40.24
+   },
+   {
+    "course": "B",
+    "string": "PET monofilament 2.2 mm",
+    "f1_hz": 46.39,
+    "tension_n": 105.5,
+    "radius_mm": 65.1,
+    "gap_mm": 27.0,
+    "angle_deg": 70.0,
+    "spring_n_per_mm": 40.24
+   },
+   {
+    "course": "C",
+    "string": "music wire 0.8 mm",
+    "f1_hz": 45.66,
+    "tension_n": 76.9,
+    "radius_mm": 77.1,
+    "gap_mm": 39.0,
+    "angle_deg": -90.0,
+    "spring_n_per_mm": 1.57
+   },
+   {
+    "course": "C",
+    "string": "music wire 0.8 mm",
+    "f1_hz": 46.3,
+    "tension_n": 79.1,
+    "radius_mm": 77.1,
+    "gap_mm": 39.0,
+    "angle_deg": 90.0,
+    "spring_n_per_mm": 1.57
+   }
+  ],
+  "metrics": {
+   "sound_frac": 0.9468652105785402,
+   "theta_frac": 0.5503632860077834,
+   "deep_frac": 0.4711157745250371,
+   "centroid_hz": 263.50720919152815,
+   "onset_p": 1.0,
+   "onset_dba": 28.544987329389695,
+   "la_mean": 44.461119012018465,
+   "mass": 6.254555146641996,
+   "tension": [
+    189.95072581093243,
+    195.68273379380287,
+    101.85799373746433,
+    105.5319282371212,
+    76.9029465995453,
+    79.08824061236005
+   ],
+   "tension_use": 0.4892068344845072,
+   "unbalance_mm": 8.52,
+   "f0": 45.98052792320493,
+   "mouth_h": 1.3999999999999997
+  },
+  "pipe_modes_hz": [
+   45.8,
+   137.5,
+   229.2,
+   320.9,
+   412.6,
+   504.3,
+   596.0,
+   687.7
+  ],
+  "fitness": -114.4556782446783
+ },
+ {
+  "x": [
+   1.8288,
+   1.0,
+   9.0,
+   2.0,
+   0.0,
+   0.6164765099174978,
+   0.7012245527806663,
+   0.8104831584500588,
+   0.9834498428775988,
+   1.9094372537639441,
+   0.8103863488235687,
+   -1.7803267035524772
+  ],
+  "tube": {
+   "length_m": 1.8288,
+   "od_mm": 88.9,
+   "wall_mm": 3.175
+  },
+  "string_length_m": 1.5288,
+  "pipe_f0_hz": 45.88446119591517,
+  "slide_cents": -1.7803267035524772,
+  "detune_hz": [
+   0.6164765099174978,
+   0.7012245527806663,
+   0.8104831584500588
+  ],
+  "strings": [
+   {
+    "course": "A",
+    "string": "music wire 0.8 mm",
+    "f1_hz": 45.58,
+    "tension_n": 76.6,
+    "radius_mm": 59.5,
+    "gap_mm": 15.0,
+    "angle_deg": -50.0,
+    "spring_n_per_mm": 9.63
+   },
+   {
+    "course": "A",
+    "string": "music wire 0.8 mm",
+    "f1_hz": 46.19,
+    "tension_n": 78.7,
+    "radius_mm": 59.5,
+    "gap_mm": 15.0,
+    "angle_deg": 50.0,
+    "spring_n_per_mm": 9.63
+   },
+   {
+    "course": "B",
+    "string": "PET monofilament 3.0 mm",
+    "f1_hz": 45.53,
+    "tension_n": 189.1,
+    "radius_mm": 71.5,
+    "gap_mm": 27.0,
+    "angle_deg": -70.0,
+    "spring_n_per_mm": 81.18
+   },
+   {
+    "course": "B",
+    "string": "PET monofilament 3.0 mm",
+    "f1_hz": 46.24,
+    "tension_n": 194.9,
+    "radius_mm": 71.5,
+    "gap_mm": 27.0,
+    "angle_deg": 70.0,
+    "spring_n_per_mm": 81.18
+   },
+   {
+    "course": "C",
+    "string": "PET monofilament 2.2 mm",
+    "f1_hz": 45.48,
+    "tension_n": 101.4,
+    "radius_mm": 83.5,
+    "gap_mm": 39.0,
+    "angle_deg": -90.0,
+    "spring_n_per_mm": 6.46
+   },
+   {
+    "course": "C",
+    "string": "PET monofilament 2.2 mm",
+    "f1_hz": 46.29,
+    "tension_n": 105.1,
+    "radius_mm": 83.5,
+    "gap_mm": 39.0,
+    "angle_deg": 90.0,
+    "spring_n_per_mm": 6.46
+   }
+  ],
+  "metrics": {
+   "sound_frac": 0.9198865438127996,
+   "theta_frac": 0.633252565411645,
+   "deep_frac": 0.4581121179300243,
+   "centroid_hz": 269.94472704806594,
+   "onset_p": 0.7777777777777778,
+   "onset_dba": 28.323902073685222,
+   "la_mean": 45.99182612022647,
+   "mass": 6.88005512713911,
+   "tension": [
+    76.62623959242903,
+    78.71319426468412,
+    189.0782356427725,
+    194.94671474979015,
+    101.43823331467131,
+    105.08590125045428
+   ],
+   "tension_use": 0.4873667868744754,
+   "unbalance_mm": 3.4399999999999986,
+   "f0": 45.88446119591517,
+   "mouth_h": 1.3999999999999997
+  },
+  "pipe_modes_hz": [
+   45.8,
+   137.5,
+   229.2,
+   320.9,
+   412.5,
+   504.2,
+   595.9,
+   687.6
+  ],
+  "fitness": -118.47820781927513
+ },
+ {
+  "x": [
+   1.8288,
+   2.0,
+   2.0,
+   5.0,
+   2.0,
+   1.372095698038483,
+   0.8476550546320385,
+   0.811452487208258,
+   0.7524551943970446,
+   -0.16496786111586415,
+   -0.05348560247911549,
+   -14.452168246725563
+  ],
+  "tube": {
+   "length_m": 1.8288,
+   "od_mm": 101.6,
+   "wall_mm": 3.175
+  },
+  "string_length_m": 1.5288,
+  "pipe_f0_hz": 45.78879505448304,
+  "slide_cents": -14.452168246725563,
+  "detune_hz": [
+   1.372095698038483,
+   0.8476550546320385,
+   0.811452487208258
+  ],
+  "strings": [
+   {
+    "course": "A",
+    "string": "PET monofilament 3.0 mm",
+    "f1_hz": 45.1,
+    "tension_n": 185.5,
+    "radius_mm": 65.8,
+    "gap_mm": 15.0,
+    "angle_deg": -50.0,
+    "spring_n_per_mm": 5.66
+   },
+   {
+    "course": "A",
+    "string": "PET monofilament 3.0 mm",
+    "f1_hz": 46.47,
+    "tension_n": 197.0,
+    "radius_mm": 65.8,
+    "gap_mm": 15.0,
+    "angle_deg": 50.0,
+    "spring_n_per_mm": 5.66
+   },
+   {
+    "course": "B",
+    "string": "fluorocarbon leader 1.5 mm",
+    "f1_hz": 45.36,
+    "tension_n": 60.5,
+    "radius_mm": 77.8,
+    "gap_mm": 27.0,
+    "angle_deg": -70.0,
+    "spring_n_per_mm": 0.68
+   },
+   {
+    "course": "B",
+    "string": "fluorocarbon leader 1.5 mm",
+    "f1_hz": 46.21,
+    "tension_n": 62.8,
+    "radius_mm": 77.8,
+    "gap_mm": 27.0,
+    "angle_deg": 70.0,
+    "spring_n_per_mm": 0.68
+   },
+   {
+    "course": "C",
+    "string": "PET monofilament 3.0 mm",
+    "f1_hz": 45.38,
+    "tension_n": 187.8,
+    "radius_mm": 89.8,
+    "gap_mm": 39.0,
+    "angle_deg": -90.0,
+    "spring_n_per_mm": 0.88
+   },
+   {
+    "course": "C",
+    "string": "PET monofilament 3.0 mm",
+    "f1_hz": 46.19,
+    "tension_n": 194.6,
+    "radius_mm": 89.8,
+    "gap_mm": 39.0,
+    "angle_deg": 90.0,
+    "spring_n_per_mm": 0.88
+   }
+  ],
+  "metrics": {
+   "sound_frac": 0.9266312105042348,
+   "theta_frac": 0.5329175278765337,
+   "deep_frac": 0.5287303810561891,
+   "centroid_hz": 247.2047999312018,
+   "onset_p": 0.8333333333333334,
+   "onset_dba": 26.327622426499396,
+   "la_mean": 44.97184577773564,
+   "mass": 7.516894195979577,
+   "tension": [
+    185.51490474710698,
+    196.9738971122913,
+    60.51944684809402,
+    62.80221659373965,
+    187.8280872341896,
+    194.60489432492096
+   ],
+   "tension_use": 0.5923130789938679,
+   "unbalance_mm": 0.0,
+   "f0": 45.78879505448304,
+   "mouth_h": 1.3999999999999997
+  },
+  "pipe_modes_hz": [
+   45.4,
+   136.2,
+   227.0,
+   317.9,
+   408.7,
+   499.5,
+   590.3,
+   681.1
+  ],
+  "fitness": -126.08410889463711
+ },
+ {
+  "x": [
+   1.8288,
+   3.0,
+   1.0,
+   5.0,
+   2.0,
+   1.1314725199547473,
+   1.3916995758739439,
+   0.8198269150088442,
+   0.18106939791699928,
+   -0.27117570582596906,
+   0.042898239365529056,
+   -2.3279484248199367
+  ],
+  "tube": {
+   "length_m": 1.8288,
+   "od_mm": 127.0,
+   "wall_mm": 3.175
+  },
+  "string_length_m": 1.5288,
+  "pipe_f0_hz": 45.59865454846194,
+  "slide_cents": -2.3279484248199367,
+  "detune_hz": [
+   1.1314725199547473,
+   1.3916995758739439,
+   0.8198269150088442
+  ],
+  "strings": [
+   {
+    "course": "A",
+    "string": "PET monofilament 2.6 mm",
+    "f1_hz": 45.03,
+    "tension_n": 138.9,
+    "radius_mm": 78.5,
+    "gap_mm": 15.0,
+    "angle_deg": -50.0,
+    "spring_n_per_mm": 1.52
+   },
+   {
+    "course": "A",
+    "string": "PET monofilament 2.6 mm",
+    "f1_hz": 46.16,
+    "tension_n": 146.0,
+    "radius_mm": 78.5,
+    "gap_mm": 15.0,
+    "angle_deg": 50.0,
+    "spring_n_per_mm": 1.52
+   },
+   {
+    "course": "B",
+    "string": "fluorocarbon leader 1.5 mm",
+    "f1_hz": 44.9,
+    "tension_n": 59.3,
+    "radius_mm": 90.5,
+    "gap_mm": 27.0,
+    "angle_deg": -70.0,
+    "spring_n_per_mm": 0.54
+   },
+   {
+    "course": "B",
+    "string": "fluorocarbon leader 1.5 mm",
+    "f1_hz": 46.29,
+    "tension_n": 63.0,
+    "radius_mm": 90.5,
+    "gap_mm": 27.0,
+    "angle_deg": 70.0,
+    "spring_n_per_mm": 0.54
+   },
+   {
+    "course": "C",
+    "string": "PET monofilament 3.0 mm",
+    "f1_hz": 45.19,
+    "tension_n": 186.2,
+    "radius_mm": 102.5,
+    "gap_mm": 39.0,
+    "angle_deg": -90.0,
+    "spring_n_per_mm": 1.1
+   },
+   {
+    "course": "C",
+    "string": "PET monofilament 3.0 mm",
+    "f1_hz": 46.01,
+    "tension_n": 193.0,
+    "radius_mm": 102.5,
+    "gap_mm": 39.0,
+    "angle_deg": 90.0,
+    "spring_n_per_mm": 1.1
+   }
+  ],
+  "metrics": {
+   "sound_frac": 0.9468652105785402,
+   "theta_frac": 0.5340122447157011,
+   "deep_frac": 0.4988968870481552,
+   "centroid_hz": 255.21947088856908,
+   "onset_p": 1.0,
+   "onset_dba": 29.318359212302298,
+   "la_mean": 46.56847109853683,
+   "mass": 8.76047084597229,
+   "tension": [
+    138.9111755026693,
+    145.9792812411744,
+    59.29262522984552,
+    63.024965753466155,
+    186.2229926918887,
+    193.04130692992186
+   ],
+   "tension_use": 0.594413916317722,
+   "unbalance_mm": 0.0,
+   "f0": 45.59865454846194,
+   "mouth_h": 1.3999999999999997
+  },
+  "pipe_modes_hz": [
+   45.5,
+   136.6,
+   227.7,
+   318.8,
+   409.8,
+   500.9,
+   592.0,
+   683.1
+  ],
+  "fitness": -133.0065571371789
+ },
+ {
+  "x": [
+   1.8288,
+   4.0,
+   2.0,
+   9.0,
+   1.0,
+   0.8159723485600953,
+   0.34968613258698356,
+   0.8101679763338716,
+   0.5613247233750414,
+   1.29112409929757,
+   0.4876697431241389,
+   -1.2002936100124462
+  ],
+  "tube": {
+   "length_m": 1.8288,
+   "od_mm": 152.4,
+   "wall_mm": 3.175
+  },
+  "string_length_m": 1.5288,
+  "pipe_f0_hz": 45.41008665005296,
+  "slide_cents": -1.2002936100124462,
+  "detune_hz": [
+   0.8159723485600953,
+   0.34968613258698356,
+   0.8101679763338716
+  ],
+  "strings": [
+   {
+    "course": "A",
+    "string": "PET monofilament 3.0 mm",
+    "f1_hz": 45.0,
+    "tension_n": 184.7,
+    "radius_mm": 91.2,
+    "gap_mm": 15.0,
+    "angle_deg": -50.0,
+    "spring_n_per_mm": 3.64
+   },
+   {
+    "course": "A",
+    "string": "PET monofilament 3.0 mm",
+    "f1_hz": 45.82,
+    "tension_n": 191.4,
+    "radius_mm": 91.2,
+    "gap_mm": 15.0,
+    "angle_deg": 50.0,
+    "spring_n_per_mm": 3.64
+   },
+   {
+    "course": "B",
+    "string": "music wire 0.8 mm",
+    "f1_hz": 45.24,
+    "tension_n": 75.5,
+    "radius_mm": 103.2,
+    "gap_mm": 27.0,
+    "angle_deg": -70.0,
+    "spring_n_per_mm": 19.55
+   },
+   {
+    "course": "B",
+    "string": "music wire 0.8 mm",
+    "f1_hz": 45.58,
+    "tension_n": 76.7,
+    "radius_mm": 103.2,
+    "gap_mm": 27.0,
+    "angle_deg": 70.0,
+    "spring_n_per_mm": 19.55
+   },
+   {
+    "course": "C",
+    "string": "PET monofilament 2.6 mm",
+    "f1_hz": 45.01,
+    "tension_n": 138.7,
+    "radius_mm": 115.2,
+    "gap_mm": 39.0,
+    "angle_deg": -90.0,
+    "spring_n_per_mm": 3.07
+   },
+   {
+    "course": "C",
+    "string": "PET monofilament 2.6 mm",
+    "f1_hz": 45.82,
+    "tension_n": 143.8,
+    "radius_mm": 115.2,
+    "gap_mm": 39.0,
+    "angle_deg": 90.0,
+    "spring_n_per_mm": 3.07
+   }
+  ],
+  "metrics": {
+   "sound_frac": 0.9643830872226236,
+   "theta_frac": 0.4355719669448168,
+   "deep_frac": 0.5282268658400995,
+   "centroid_hz": 260.6037184833126,
+   "onset_p": 1.0,
+   "onset_dba": 31.85150920488825,
+   "la_mean": 47.981373553448044,
+   "mass": 10.013917867625986,
+   "tension": [
+    184.68787593193096,
+    191.44606884616553,
+    75.48396733684685,
+    76.65551938531736,
+    138.73900853045095,
+    143.77905339224208
+   ],
+   "tension_use": 0.4786151721154138,
+   "unbalance_mm": 0.0,
+   "f0": 45.41008665005296,
+   "mouth_h": 1.3999999999999997
+  },
+  "pipe_modes_hz": [
+   45.4,
+   136.1,
+   226.9,
+   317.7,
+   408.4,
+   499.2,
+   589.9,
+   680.7
+  ],
+  "fitness": -131.4741327047994
+ }
+]

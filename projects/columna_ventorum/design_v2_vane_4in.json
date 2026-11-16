@@ -1,0 +1,125 @@
+{
+ "x": [
+  1.8288,
+  2.0,
+  2.0,
+  5.0,
+  2.0,
+  1.372095698038483,
+  0.8476550546320385,
+  0.811452487208258,
+  0.7524551943970446,
+  -0.16496786111586415,
+  -0.05348560247911549,
+  -14.452168246725563
+ ],
+ "tube": {
+  "length_m": 1.8288,
+  "od_mm": 101.6,
+  "wall_mm": 3.175
+ },
+ "string_length_m": 1.5288,
+ "pipe_f0_hz": 45.78879505448304,
+ "slide_cents": -14.452168246725563,
+ "detune_hz": [
+  1.372095698038483,
+  0.8476550546320385,
+  0.811452487208258
+ ],
+ "strings": [
+  {
+   "course": "A",
+   "string": "PET monofilament 3.0 mm",
+   "f1_hz": 45.1,
+   "tension_n": 185.5,
+   "radius_mm": 65.8,
+   "gap_mm": 15.0,
+   "angle_deg": -50.0,
+   "spring_n_per_mm": 5.66
+  },
+  {
+   "course": "A",
+   "string": "PET monofilament 3.0 mm",
+   "f1_hz": 46.47,
+   "tension_n": 197.0,
+   "radius_mm": 65.8,
+   "gap_mm": 15.0,
+   "angle_deg": 50.0,
+   "spring_n_per_mm": 5.66
+  },
+  {
+   "course": "B",
+   "string": "fluorocarbon leader 1.5 mm",
+   "f1_hz": 45.36,
+   "tension_n": 60.5,
+   "radius_mm": 77.8,
+   "gap_mm": 27.0,
+   "angle_deg": -70.0,
+   "spring_n_per_mm": 0.68
+  },
+  {
+   "course": "B",
+   "string": "fluorocarbon leader 1.5 mm",
+   "f1_hz": 46.21,
+   "tension_n": 62.8,
+   "radius_mm": 77.8,
+   "gap_mm": 27.0,
+   "angle_deg": 70.0,
+   "spring_n_per_mm": 0.68
+  },
+  {
+   "course": "C",
+   "string": "PET monofilament 3.0 mm",
+   "f1_hz": 45.38,
+   "tension_n": 187.8,
+   "radius_mm": 89.8,
+   "gap_mm": 39.0,
+   "angle_deg": -90.0,
+   "spring_n_per_mm": 0.88
+  },
+  {
+   "course": "C",
+   "string": "PET monofilament 3.0 mm",
+   "f1_hz": 46.19,
+   "tension_n": 194.6,
+   "radius_mm": 89.8,
+   "gap_mm": 39.0,
+   "angle_deg": 90.0,
+   "spring_n_per_mm": 0.88
+  }
+ ],
+ "metrics": {
+  "sound_frac": 0.9266312105042348,
+  "theta_frac": 0.5329175278765337,
+  "deep_frac": 0.5287303810561891,
+  "centroid_hz": 247.2047999312018,
+  "onset_p": 0.8333333333333334,
+  "onset_dba": 26.327622426499396,
+  "la_mean": 44.97184577773564,
+  "mass": 7.516894195979577,
+  "tension": [
+   185.51490474710698,
+   196.9738971122913,
+   60.51944684809402,
+   62.80221659373965,
+   187.8280872341896,
+   194.60489432492096
+  ],
+  "tension_use": 0.5923130789938679,
+  "unbalance_mm": 0.0,
+  "f0": 45.78879505448304,
+  "mouth_h": 1.3999999999999997
+ },
+ "pipe_modes_hz": [
+  45.4,
+  136.2,
+  227.0,
+  317.9,
+  408.7,
+  499.5,
+  590.3,
+  681.1
+ ],
+ "fitness": -126.08410889463711,
+ "layout": "vane"
+}
