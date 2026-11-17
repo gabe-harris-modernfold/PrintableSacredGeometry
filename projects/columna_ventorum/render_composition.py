@@ -220,6 +220,9 @@ def main():
     tag = sys.argv[1] if len(sys.argv) > 1 else "v1"
     d = json.load(open(f"design_{tag}.json"))
     c.LAYOUT = d.get("layout", "tri")
+    c.SPRING_MODE = d.get("spring_mode", "all")
+    if "tube" in d and abs(d["tube"]["length_m"] - 1.2192) < 1e-3:
+        c.FIXED_TUBE = int(round(d["x"][1]))
     D = c.decode(d["x"])
     M = c.metrics(D)
     Y = M["R"]["layout"]

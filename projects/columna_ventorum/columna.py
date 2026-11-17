@@ -58,6 +58,8 @@ DEEP_HZ = 262.0                    # "deep" = below middle C
 X_BRIDGE = 0.064                   # upper bridges sit this far below the closed end (as built, parts.py)
 HEAD_AIR = 0.128                   # the printed lantern adds this much air column above the tube rim
 FIXED_TUBE = None                  # set to an index into TUBES to pin the diameter
+ALLOWED = None                     # restrict the search to these indices into STRINGS
+SPRING_MODE = "all"                # springs on: "all" strings, "polymer" only, "steel" only, or "none"
 END_ALLOW = 0.30                   # tube length not strung (head + tuner ring)
 GAP_MIN = 0.015                    # string to wall, minimum
 GAP_MAX_R = 0.80                   # string to wall, maximum, in tube radii
@@ -93,6 +95,15 @@ STRINGS = [
          alpha=16e-6, zeta=0.0020, T_allow=400.0, drift=3),
     _solid("music wire 0.8 mm", 0.8, 7850, 200e9, 11.5e-6, 0.0003, 800e6, 1),
     _solid("music wire 1.0 mm", 1.0, 7850, 200e9, 11.5e-6, 0.0003, 800e6, 1),
+    # the lean catalogue: things a hardware shop sells in small quantities (appended, so old indices hold)
+    _solid("nylon trimmer line 1.65 mm (.065 in)", 1.65, 1140, 2.5e9, 80e-6, 0.0015, 30e6, 20),
+    _solid("nylon trimmer line 2.0 mm (.080 in)", 2.03, 1140, 2.5e9, 80e-6, 0.0015, 30e6, 20),
+    _solid("nylon trimmer line 2.4 mm (.095 in)", 2.41, 1140, 2.5e9, 80e-6, 0.0015, 30e6, 20),
+    _solid("nylon trimmer line 2.7 mm (.105 in)", 2.67, 1140, 2.5e9, 80e-6, 0.0015, 30e6, 20),
+    _solid("nylon trimmer line 3.3 mm (.130 in)", 3.30, 1140, 2.5e9, 80e-6, 0.0015, 30e6, 20),
+    _solid("steel wire 0.8 mm", 0.8, 7850, 200e9, 11.5e-6, 0.0005, 300e6, 2),
+    _solid("steel wire 1.0 mm", 1.0, 7850, 200e9, 11.5e-6, 0.0005, 300e6, 2),
+    _solid("steel wire 1.2 mm", 1.2, 7850, 200e9, 11.5e-6, 0.0005, 300e6, 2),
 ]
 SK = {k: np.array([s[k] for s in STRINGS]) for k in ("d", "mu", "EA", "EI", "alpha", "zeta", "T_allow", "drift")}
 
@@ -158,8 +169,14 @@ def decode(x):
     L = float(x[0])
     od, wall = TUBES[int(round(x[1])) if FIXED_TUBE is None else FIXED_TUBE]
     types = [int(round(v)) for v in x[2:5]]
+    if ALLOWED is not None:
+        types = [ALLOWED[t] for t in types]
+    k_spring = 10 ** np.array(x[8:11], float) * 1000.0
+    rigid = {"all": np.zeros(3, bool), "none": np.ones(3, bool),
+             "polymer": SK["alpha"][types] < 20e-6, "steel": SK["alpha"][types] >= 20e-6}[SPRING_MODE]
+    k_spring = np.where(rigid, 1e12, k_spring)
     return dict(L=L, od=od, wall=wall, types=types, detune=np.array(x[5:8], float),
-                k_spring=10 ** np.array(x[8:11], float) * 1000.0, slide=float(x[11]))
+                k_spring=k_spring, slide=float(x[11]))
 
 
 def pipe_modes(D, t):
@@ -342,13 +359,20 @@ def main():
     ap.add_argument("--w-theta", type=float, default=W["theta"])
     ap.add_argument("--layout", choices=("tri", "vane"), default="tri")
     ap.add_argument("--tube", type=int, default=None, help="pin the tube: index into TUBES (2 = 4 in)")
+    ap.add_argument("--lean", action="store_true", help="search only trimmer line and music wire")
+    ap.add_argument("--springs", choices=("all", "polymer", "steel", "none"), default="all")
     ap.add_argument("--length", type=float, default=None,
                     help="fix the tube length in metres (e.g. 1.8288 for a 6 ft stock piece)")
     a = ap.parse_args()
     W.update(deep=a.w_deep, onset=a.w_onset, theta=a.w_theta)
     global LAYOUT
     global FIXED_TUBE
-    LAYOUT, FIXED_TUBE = a.layout, a.tube
+    global ALLOWED, SPRING_MODE
+    LAYOUT, FIXED_TUBE, SPRING_MODE = a.layout, a.tube, a.springs
+    if a.lean:
+        ALLOWED = [i for i, t in enumerate(STRINGS) if "(." in t["name"] or t["name"].startswith("music wire")]
+        BOUNDS[2:5] = [(0, len(ALLOWED) - 1)] * 3
+        BASELINE[2:5] = [2, 2, 2]
     if a.length:
         BOUNDS[0] = (a.length - 1e-6, a.length)
         BASELINE[0] = a.length
@@ -360,11 +384,19 @@ def main():
                                      maxiter=a.maxiter, seed=a.seed, tol=1e-6, mutation=(0.4, 1.0),
                                      recombination=0.8, polish=False, x0=BASELINE,
                                      callback=lambda xk, convergence=None: hist.append(float(fitness(xk))))
-        d = show(res.x, f"evolved {a.tag}")
+        xb = [float(v) for v in res.x]
+        if ALLOWED is not None:                    # store indices into the full catalogue
+            xb[2:5] = [float(ALLOWED[int(round(v))]) for v in xb[2:5]]
+            base = list(BASELINE)
+            base[2:5] = [ALLOWED[int(v)] for v in base[2:5]]
+            BASELINE[:] = base
+            ALLOWED = None
+        d = show(xb, f"evolved {a.tag}")
         d["baseline"] = describe(BASELINE, metrics(decode(BASELINE)))
         d["history"] = hist
         d["weights"] = dict(W)
         d["layout"] = LAYOUT
+        d["spring_mode"] = SPRING_MODE
         if FIXED_TUBE is not None:
             d["x"][1] = float(FIXED_TUBE)
         with open(f"design_{a.tag}.json", "w") as fh:

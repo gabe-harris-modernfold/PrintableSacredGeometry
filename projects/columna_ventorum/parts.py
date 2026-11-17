@@ -8,19 +8,21 @@ Assembly coordinates, mm: z up, z = 0 at the tube's top rim, the wind blows towa
 -x and the tail fin trails along +x).  The two flanks are +y and -y; every part is mirror-symmetric
 about the xz plane.
 
+This is the lean build (design_v4_lean.json): no roof, no turnbuckles, printed skins.
+
 The stack, top to bottom:
-  roof      rain roof, clamped by the M8 hanging rod
-  crown     closed end of the air column; the strings anchor in it
+  crown     closed end of the air column; the strings anchor in it; an M8 eye bolt hangs it
   lantern   printed chamber above the tube rim with a vesica skin window on each flank
+  skin      0.5 mm printed sheet clamped over each window (drum film fits the same frame)
+  skinframe clamps the skin to the lantern's flat pad
   bridge    one per flank; stands on the skin and carries that flank's three strings
-  skinframe clamps the skin film to the lantern's flat pad
   finclip   two split collars that grip the tail fin and the tube
   saddle    split collar with wings; the strings' speaking length ends in its holes
-  boot      hooks under the tube's bottom rim; springs and turnbuckles anchor to it
-A safety line runs down the bore from the hanging rod to a three-armed spider across the boot's mouth,
-so the crown hangs on the rod and the boot hangs on the line even if every string goes slack.
-String tension (about 0.55 kN in all) squeezes crown, lantern, tube and boot together, so nothing is
-drilled and nothing relies on glue.
+  boot      hooks under the tube's bottom rim; each string ties to a long M5 eye bolt through it,
+            and the nut under the boot is the tuner
+String tension (about 0.6 kN in all) squeezes crown, lantern, tube and boot together, so nothing is
+drilled and nothing relies on glue.  A safety cord runs down the bore from an eye nut under the crown
+to an eye bolt in a three-armed spider across the boot's mouth.
 """
 import json
 import math
@@ -42,10 +44,10 @@ R_B = 47.625                             # bore radius (1/8 in wall)
 L_T = 1219.2                             # 48 in
 Z_BOT = -L_T
 
-# ---- strings (wind-vaned layout from design_v3_vane.json)
+# ---- strings (wind-vaned layout from design_v4_lean.json)
 THETA = (50.0, 70.0, 90.0)               # deg from the upwind line: courses A, B, C
 GAP = (15.0, 27.0, 39.0)                 # string to tube wall
-DIA = (3.0, 1.0, 2.2)                    # PET 3.0, music wire 1.0, PET 2.2
+DIA = (3.3, 3.3, 0.8)                    # trimmer line .130 in, trimmer line .130 in, music wire 0.8
 SPEAK = L_T - 300.0                      # speaking length (919 mm)
 BREAK_TOP = (4.0, 8.0, 8.0)              # anchor sits this far toward the skin from the string line
 BREAK_FOOT = (12.0, -12.0, -12.0)        # boot anchor radial offset: A outward, B and C inward
@@ -66,8 +68,7 @@ FRAME_T = 3.0
 SCREW_Z = (-42.0, -16.0, 16.0, 42.0)
 CROWN_T = 12.0
 R_CROWN = 92.0
-ROOF_R = 100.0
-ROOF_H = 98.0                            # 48 deg slope: prints without support
+SKIN_T = 0.5                             # printed skin sheet
 BRIDGE_T = 6.0
 
 # ---- foot
@@ -76,8 +77,8 @@ COLLAR_H = 24.0
 WING_T = 8.0
 R_COLLAR_IN = 50.85
 R_COLLAR_OUT = 56.0
-FIN_T = 3.0                              # tail fin sheet thickness
-SPLIT = 4.0                              # collar gap before clamping on the fin
+FIN_T = 4.0                              # tail fin sheet thickness (corrugated plastic sign board)
+SPLIT = 5.0                              # collar gap before clamping on the fin
 BOOT_T = 14.0
 R_BOOT = 88.0
 R_MOUTH = 46.0
@@ -172,7 +173,8 @@ def polar(theta_deg, r):
 
 
 STR = [polar(THETA[i], R_T + GAP[i]) for i in range(3)]                       # string lines, +y flank
-STR_UV = [(float(p @ TV), float(p @ NV) - D_PAD) for p in STR]                # in skin coordinates
+D_SKIN = D_PAD + SKIN_T                                                       # outer face of the skin
+STR_UV = [(float(p @ TV), float(p @ NV) - D_SKIN) for p in STR]               # in skin coordinates
 TOP_ANCHOR = [STR[i] - BREAK_TOP[i] * NV for i in range(3)]
 FOOT_ANCHOR = [polar(THETA[i], R_T + GAP[i] + BREAK_FOOT[i]) for i in range(3)]
 
@@ -238,17 +240,6 @@ def crown():
     return cut(body, *neg)
 
 
-def roof():
-    z0 = H_CH + CROWN_T
-    t = math.tan(math.radians(48.0))
-    wall = 3.4                                                                  # horizontal; 2.3 mm normal
-    z_in = (ROOF_R - wall - 10.0) * t
-    prof = [(4.3, 0), (10, 0), (10, z_in), (ROOF_R - wall, 0), (ROOF_R, 0), (12, ROOF_H), (4.3, ROOF_H)]
-    m = revolve(prof)
-    m.apply_translation((0, 0, z0))
-    return m
-
-
 def bridge_profile():
     (uA, vA), (uB, vB), (uC, vC) = STR_UV
     top = 1.3
@@ -266,7 +257,7 @@ def bridge_profile():
 
 
 def bridge():
-    return placed(extrude(bridge_profile(), BRIDGE_T), D_PAD * NV + (Z_WIN - BRIDGE_T / 2) * EZ, TV, NV, EZ)
+    return placed(extrude(bridge_profile(), BRIDGE_T), D_SKIN * NV + (Z_WIN - BRIDGE_T / 2) * EZ, TV, NV, EZ)
 
 
 def skinframe_local():
@@ -280,7 +271,17 @@ def skinframe_local():
 
 
 def skinframe():
-    return on_skin(skinframe_local(), D_PAD + FRAME_T)
+    return on_skin(skinframe_local(), D_SKIN + FRAME_T)
+
+
+def skin_local():
+    """A flat sheet the shape of the frame, with the screw holes.  Drum film cut to this outline also fits."""
+    m = extrude(vesica(FRAME_W), SKIN_T)
+    return cut(m, *[cyl(1.7, -1, SKIN_T + 1, u, z, n=20) for u, z in screw_uv()])
+
+
+def skin():
+    return on_skin(skin_local(), D_SKIN)
 
 
 def collar(z0):
@@ -354,7 +355,7 @@ def to_bed(m):
 
 
 def build():
-    asm = dict(lantern=lantern(), crown=crown(), roof=roof(), bridge_left=bridge(), skinframe=skinframe(),
+    asm = dict(lantern=lantern(), crown=crown(), bridge_left=bridge(), skinframe=skinframe(), skin=skin(),
                saddle=saddle(), boot=boot(), finclip=finclip(FINCLIP_Z[0]))
     asm["bridge_right"] = mirror_y(asm["bridge_left"])
     # print orientation: (mesh, copies)
@@ -366,10 +367,10 @@ def build():
     prints = dict(
         lantern=(to_bed(flip(asm["lantern"])), 1),         # closed end down: socket step and windows need no support
         crown=(to_bed(asm["crown"]), 1),                   # underside down, ribs up
-        roof=(to_bed(asm["roof"]), 1),
         bridge_left=(to_bed(b_local), 1),
         bridge_right=(to_bed(mirror_y(b_local)), 1),
         skinframe=(to_bed(skinframe_local()), 2),          # countersunk face down
+        skin=(to_bed(skin_local()), 2),                    # flat; two layers at 0.25 mm
         saddle=(to_bed(asm["saddle"]), 1),                 # wings down
         finclip=(to_bed(asm["finclip"]), 2),
         boot=(to_bed(asm["boot"]), 1),                     # plate down
@@ -431,47 +432,45 @@ def coil(p0, p1, r_coil=4.2, r_wire=0.7, turns=14, per_turn=14):
 def scene(asm, fine=False):
     """Everything in the assembled instrument as (mesh, material) pairs, in assembly coordinates."""
     items = [(cut(cyl(R_T, Z_BOT, 0, n=N), cyl(R_B, Z_BOT - 1, 1, n=N)), "alu")]
-    items += [(m, "petg") for m in asm.values()]
-    items += [(mirror_y(asm["skinframe"]), "petg"), (finclip(FINCLIP_Z[1]), "petg")]
-    skin = on_skin(extrude(vesica(), 0.3), D_PAD + 0.3)
-    items += [(skin, "skin"), (mirror_y(skin), "skin")]
+    items += [(m, "skin" if k == "skin" else "petg") for k, m in asm.items()]
+    items += [(mirror_y(asm["skinframe"]), "petg"), (mirror_y(asm["skin"]), "skin"), (finclip(FINCLIP_Z[1]), "petg")]
     items.append((box(R_COLLAR_OUT, R_COLLAR_OUT + FIN_W, -FIN_T / 2, FIN_T / 2, Z_SAD - WING_T, Z_SAD - WING_T + FIN_LEN), "fin"))
-    z_roof = H_CH + CROWN_T + ROOF_H
+    ztop = H_CH + CROWN_T
     eye = revolve([(7, 0), (11, 0), (11, 5), (7, 5)], n=32)
     eye.apply_transform(trimesh.transformations.rotation_matrix(math.pi / 2, [0, 1, 0]))
-    eye_top = eye.copy()
-    eye_top.apply_translation((2.5, 0, z_roof + 34))
-    eye_in = eye.copy()
-    eye_in.apply_translation((2.5, 0, H_CH - 34))
-    items += [(cyl(4.0, H_CH - 22, z_roof + 24), "steel"), (eye_top, "steel"), (eye_in, "steel"),
-              (cyl(9.0, z_roof, z_roof + 1.6, n=32), "steel"), (cyl(6.5, z_roof + 1.6, z_roof + 9, n=6), "steel"),
-              (cyl(12.0, H_CH - 1.6, H_CH, n=32), "steel"), (cyl(6.5, H_CH - 9, H_CH - 1.6, n=6), "steel")]
-    items.append((rod_between([0, 0, H_CH - 44], [0, 0, Z_BOT + 14], 1.0, 8), "line"))
-    boot_eye = eye.copy()
-    boot_eye.apply_scale(0.6)
-    items += [(boot_eye.copy().apply_translation((1.5, 0, Z_BOT + 12)), "steel"), (cyl(2.5, Z_BOT - BOOT_T - 6, Z_BOT + 6), "steel"),
+    put = lambda m, v: m.copy().apply_translation(v)
+    small = eye.copy()
+    small.apply_scale(0.6)
+    # M8 eye bolt down through the crown, an eye nut under it for the safety cord
+    items += [(cyl(4.0, H_CH - 20, ztop + 12), "steel"), (put(eye, (2.5, 0, ztop + 22)), "steel"),
+              (cyl(12.0, ztop, ztop + 1.6, n=32), "steel"), (cyl(12.0, H_CH - 1.6, H_CH, n=32), "steel"),
+              (put(eye, (2.5, 0, H_CH - 30)), "steel")]
+    items += [(rod_between([0, 0, H_CH - 40], [0, 0, Z_BOT + 26], 1.5, 8), "line"),
+              (put(small, (1.5, 0, Z_BOT + 24)), "steel"), (cyl(2.5, Z_BOT - BOOT_T - 8, Z_BOT + 18), "steel"),
               (cyl(4.6, Z_BOT - BOOT_T - 5, Z_BOT - BOOT_T, n=6), "steel")]
-    if fine:                                               # the line and swivel up to the hook
-        items += [(rod_between([0, 0, z_roof + 44], [0, 0, z_roof + 420], 1.5, 8), "line"),
-                  (cyl(6.0, z_roof + 60, z_roof + 84, n=24), "steel")]
-    ztop = H_CH + CROWN_T
+    if fine:                                               # cord and swivel up toward the hook
+        items += [(rod_between([0, 0, ztop + 33], [0, 0, ztop + 460], 1.5, 8), "line"),
+                  (cyl(6.0, ztop + 70, ztop + 94, n=24), "steel")]
+    eye_z = 48.0                                           # the eye stands this far above the boot plate
     for i in range(3):
+        mat = "steel" if DIA[i] < 1.5 else "string"
         for sgn in (1, -1):
             f = np.array([1.0, sgn, 1.0])
             top, sad, foot = TOP_ANCHOR[i] * f + ztop * EZ, STR[i] * f + Z_SAD * EZ, FOOT_ANCHOR[i] * f + Z_BOT * EZ
-            run = foot + 14 * EZ - sad
+            run = foot + eye_z * EZ - sad
             at = lambda q: sad + q * run
-            items += [(rod_between(top + 3 * EZ, STR[i] * f + Z_WIN * EZ, DIA[i] / 2), "string"),
-                      (rod_between(STR[i] * f + Z_WIN * EZ, sad, DIA[i] / 2), "string"),
-                      (rod_between(sad, at(0.22), DIA[i] / 2), "string"),
+            items += [(rod_between(top + 3 * EZ, STR[i] * f + Z_WIN * EZ, DIA[i] / 2), mat),
+                      (rod_between(STR[i] * f + Z_WIN * EZ, sad, DIA[i] / 2), mat),
                       (cyl(DIA[i] / 2 + 2.0, ztop, ztop + 6, top[0], top[1], n=16), "steel"),          # crimp on the crown
-                      (coil(at(0.22), at(0.48)) if fine else rod_between(at(0.22), at(0.48), 4.0), "steel"),
-                      (rod_between(at(0.48), at(0.58), 2.0), "steel"),
-                      (rod_between(at(0.58), at(0.80), 4.0, 6), "steel"),                              # turnbuckle body
-                      (rod_between(at(0.80), at(0.97), 2.0), "steel"),
-                      (boot_eye.copy().apply_translation(foot + np.array([1.5, 0, 9.0])), "steel"),
-                      (cyl(2.5, Z_BOT - BOOT_T - 6, Z_BOT + 5, foot[0], foot[1]), "steel"),
-                      (cyl(4.6, Z_BOT - BOOT_T - 5, Z_BOT - BOOT_T, foot[0], foot[1], n=6), "steel")]
+                      (put(small, foot + np.array([1.5, 0, eye_z])), "steel"),                         # tuner: eye bolt
+                      (cyl(2.5, Z_BOT - BOOT_T - 22, Z_BOT + eye_z - 5, foot[0], foot[1]), "steel"),
+                      (cyl(4.6, Z_BOT - BOOT_T - 5, Z_BOT - BOOT_T, foot[0], foot[1], n=6), "steel")]  # and its nut
+            if DIA[i] < 1.5:                               # the steel pair keeps a spring so its nut tunes gently
+                items += [(rod_between(sad, at(0.45), DIA[i] / 2), mat),
+                          (coil(at(0.45), at(0.85), turns=16) if fine else rod_between(at(0.45), at(0.85), 4.0), "steel"),
+                          (rod_between(at(0.85), at(1.0), 0.8), "steel")]
+            else:
+                items.append((rod_between(sad, at(1.0), DIA[i] / 2), mat))
     return items
 
 
@@ -499,9 +498,9 @@ def preview(asm):
     layers = [(np.asarray(m.vertices), np.asarray(m.faces), mat) for m, mat in scene(asm)]
     out = lambda n_: os.path.join(HERE, n_)
     rm.render(layers, az=205, el=12, w=620, h=1500, out=out("preview_whole.png"))
-    rm.render(layers, az=215, el=18, w=1100, h=1100, target=(0, 0, 95), span=430, out=out("preview_head.png"))
+    rm.render(layers, az=215, el=18, w=1100, h=1100, target=(0, 0, 70), span=400, out=out("preview_head.png"))
     rm.render(layers, az=270, el=4, w=1100, h=1100, target=(0, 0, 70), span=330, out=out("preview_head_flank.png"))
-    rm.render(layers, az=215, el=20, w=1100, h=1100, target=(0, 0, Z_BOT + 190), span=560, out=out("preview_foot.png"))
+    rm.render(layers, az=215, el=20, w=1100, h=1100, target=(0, 0, Z_BOT + 170), span=520, out=out("preview_foot.png"))
     rm.render(layers, az=200, el=-58, w=1000, h=1000, target=(0, 0, Z_BOT), span=300, out=out("preview_mouth.png"))
     print("wrote preview_whole.png, preview_head.png, preview_head_flank.png, preview_foot.png, preview_mouth.png")
 

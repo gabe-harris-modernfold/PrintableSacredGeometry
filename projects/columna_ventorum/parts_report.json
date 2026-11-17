@@ -24,21 +24,7 @@
     184.0,
     36.0
    ],
-   "volume_cm3": 358.3,
-   "fits_bed": true,
-   "ok": true
-  },
-  {
-   "part": "roof",
-   "copies": 1,
-   "watertight": true,
-   "one_body": true,
-   "extents_mm": [
-    200.0,
-    200.0,
-    98.0
-   ],
-   "volume_cm3": 141.4,
+   "volume_cm3": 358.1,
    "fits_bed": true,
    "ok": true
   },
@@ -49,10 +35,10 @@
    "one_body": true,
    "extents_mm": [
     60.5,
-    33.2,
+    32.7,
     6.0
    ],
-   "volume_cm3": 5.6,
+   "volume_cm3": 5.5,
    "fits_bed": true,
    "ok": true
   },
@@ -63,10 +49,10 @@
    "one_body": true,
    "extents_mm": [
     60.5,
-    33.2,
+    32.7,
     6.0
    ],
-   "volume_cm3": 5.6,
+   "volume_cm3": 5.5,
    "fits_bed": true,
    "ok": true
   },
@@ -85,6 +71,20 @@
    "ok": true
   },
   {
+   "part": "skin",
+   "copies": 2,
+   "watertight": true,
+   "one_body": true,
+   "extents_mm": [
+    78.0,
+    121.9,
+    0.5
+   ],
+   "volume_cm3": 3.4,
+   "fits_bed": true,
+   "ok": true
+  },
+  {
    "part": "saddle",
    "copies": 1,
    "watertight": true,
@@ -94,7 +94,7 @@
     193.6,
     24.0
    ],
-   "volume_cm3": 82.9,
+   "volume_cm3": 82.7,
    "fits_bed": true,
    "ok": true
   },
@@ -108,7 +108,7 @@
     112.0,
     24.0
    ],
-   "volume_cm3": 47.9,
+   "volume_cm3": 47.8,
    "fits_bed": true,
    "ok": true
   },
@@ -127,6 +127,6 @@
    "ok": true
   }
  ],
- "solid_cm3": 1259.3,
+ "solid_cm3": 1123.9,
  "all_ok": true
 }
